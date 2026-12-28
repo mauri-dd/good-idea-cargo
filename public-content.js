@@ -4,20 +4,8 @@ window.fetch=async function(input,init){
  const url=new URL(input.url||input,location.href)
  if(url.origin===location.origin && url.pathname.startsWith('/api/')){
    const key=url.pathname.replace(/^[/]api[/]v1/,'').replace(/[/]$/,'')
-   if((init?.method||input.method||'GET')!=='GET')return Response.json({message:'Preview only'},{status:405})
+   if((init?.method||input.method||'GET')!=='GET')return Response.json({message:'Unsupported operation'},{status:405})
    return Response.json(snapshot[key]||{count:0,results:[]})
  }
  return originalFetch(input,init)
 }
-document.addEventListener('submit',e=>{e.preventDefault();e.stopImmediatePropagation();alert('Preview only. No information was sent.')},true)
-document.addEventListener('DOMContentLoaded',()=>{
- new MutationObserver(()=>{
-  for(const el of document.querySelectorAll('form:not([data-preview])')){
-   el.dataset.preview='true'
-   const note=document.createElement('p')
-   note.textContent='Preview only. This form does not send information.'
-   note.style.cssText='color:#035a38;background:#e8f3ee;padding:12px;font:14px/1.5 sans-serif;margin:0 0 16px'
-   el.prepend(note)
-  }
- }).observe(document.body,{subtree:true,childList:true})
-})
