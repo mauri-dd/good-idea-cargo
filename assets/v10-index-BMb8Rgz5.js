@@ -1,2 +1,2 @@
-import {j} from './v9-index-IREfuAFV.js'
+import {j} from './v10-index-IREfuAFV.js'
 export default function Hero(){return j.jsx("cargo-hero",{})}
